@@ -17,3 +17,7 @@ In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace
 Then set `SUPRSONIC_API_KEY` (create one with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=skills&utm_campaign=readme)). Calls are charged only when they succeed; credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=skills&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=skills&utm_campaign=readme).
 
 The skill reads the current list of capabilities and prices from https://suprsonic.ai/llms.txt, so it stays right as the API grows. Contact: support@suprsonic.ai.
+
+## Usage terms
+
+Suprsonic API calls and outputs may be used inside your own products, apps, agents, and client workflows. Reselling raw API access is not permitted.
