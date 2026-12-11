@@ -1,0 +1,11 @@
+{
+  "name": "suprsonic",
+  "owner": { "name": "Suprsonic", "email": "support@suprsonic.ai" },
+  "plugins": [
+    {
+      "name": "suprsonic-web-data",
+      "source": "./",
+      "description": "Web data for agents through the Suprsonic API: Google search and Maps, scraping, screenshots, research and enrichment with one key."
+    }
+  ]
+}

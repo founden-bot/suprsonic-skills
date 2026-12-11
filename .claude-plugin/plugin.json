@@ -1,0 +1,9 @@
+{
+  "name": "suprsonic-web-data",
+  "description": "Google search (web, News, Scholar, Shopping, Maps places and reviews), web scraping to Markdown, screenshots, research, company enrichment, email finding and verification, phone validation and tech stack lookups through the Suprsonic API.",
+  "version": "0.1.0",
+  "author": { "name": "Suprsonic", "email": "support@suprsonic.ai", "url": "https://suprsonic.ai" },
+  "homepage": "https://suprsonic.ai",
+  "repository": "https://github.com/founden-bot/suprsonic-skills",
+  "license": "MIT"
+}
