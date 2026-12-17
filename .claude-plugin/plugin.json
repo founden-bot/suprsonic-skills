@@ -1,8 +1,12 @@
 {
   "name": "suprsonic-web-data",
-  "description": "Google search (web, News, Scholar, Shopping, Maps places and reviews), web scraping to Markdown, screenshots, research, company enrichment, email finding and verification, phone validation and tech stack lookups through the Suprsonic API.",
+  "description": "26 live tools via Suprsonic API & MCP: Google search (web, News, Scholar, Shopping, Maps places & reviews), anti-bot web scraping to Markdown, YouTube/TikTok/X video download & subtitles, screenshots, research, company/email enrichment, phone validation, PDF OCR, and voice ($9 Starter Pack or keyless x402/MPP).",
   "version": "0.1.0",
-  "author": { "name": "Suprsonic", "email": "support@suprsonic.ai", "url": "https://suprsonic.ai" },
+  "author": {
+    "name": "Suprsonic",
+    "email": "support@suprsonic.ai",
+    "url": "https://suprsonic.ai"
+  },
   "homepage": "https://suprsonic.ai",
   "repository": "https://github.com/founden-bot/suprsonic-skills",
   "license": "MIT"
