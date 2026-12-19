@@ -60,3 +60,24 @@ https://suprsonic.ai/v1/openapi.json). Read it when a job is not in the table ab
 - `error.is_retriable` true: retry once; false: change the request as `error.detail` says.
 
 Do not send the API key anywhere except the `Authorization` header to `suprsonic.ai`, and do not print it.
+
+## Video Download, Speech-to-Text & Timed SRT Subtitles
+
+Suprsonic also covers media extraction and transcription on the same `omk_` key (failed downloads and silent files cost $0):
+
+- `POST https://suprsonic.ai/v1/video/download`: Download public YouTube, TikTok, Instagram Reels, X, or Facebook videos as MP4 or extract MP3/M4A audio (`{"url":"...","format":"mp3","quality":"720"}`).
+- `POST https://suprsonic.ai/v1/audio/stt`: Batch speech-to-text transcription from any public audio URL with word timestamps.
+- `POST https://suprsonic.ai/v1/audio/subtitle`: Generate ready-to-publish SRT or WebVTT caption tracks from audio or video URLs.
+
+## Keyless Pay-Per-Call (x402 & Stripe MPP, Zero Signup)
+
+If this agent has a Base USDC (x402 v2) or Tempo USDC.e (Stripe MPP) wallet and no `SUPRSONIC_API_KEY`:
+
+- **Keyless Streamable HTTP MCP Server (26 tools):** `POST https://suprsonic.ai/api/pay/mcp` (`initialize` and `tools/list` return HTTP 200 free; unpaid `tools/call` returns HTTP 402 with exact USDC payment instructions from $0.01 to $0.09/call).
+- **Direct HTTP 402 endpoints:** `POST https://suprsonic.ai/api/pay/{search|scrape|screenshot|email-verify|emails|companies|google-maps|video-download|subtitle|stt|...}` (full catalog at `https://suprsonic.ai/pay-per-call` and `https://suprsonic.ai/discovery/resources`).
+
+## Official Ecosystem Integrations
+
+- **Official n8n Verified Community Node (`n8n-nodes-suprsonic`):** https://suprsonic.ai/integrations/n8n
+- **Official Make.com App (live in all Make zones + 5 blueprints):** https://suprsonic.ai/integrations/make
+- **12 Official Apify Store Actors:** https://suprsonic.ai/integrations/apify
