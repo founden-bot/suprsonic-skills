@@ -1,24 +1,40 @@
 ---
 name: video-transcript
-description: Get the transcript or subtitles of a video from its link, or of an audio file. Use when the user gives a YouTube, TikTok, Instagram, X, Facebook or other public video link and wants the words - a transcript, a summary of what is said, quotes with their times, who said what, or an SRT or VTT file - and when youtube-transcript-api, yt-dlp or a captions scraper is blocked or finds no captions. Also for every video of a channel or playlist. Transcribes the sound itself, so no captions are needed. Needs no yt-dlp or ffmpeg.
+description: Get the transcript or subtitles of a video from its link, or of an audio file. Use when the user gives a YouTube, TikTok, Instagram, X, Facebook or other public video link and wants the words - a transcript, a summary of what is said, quotes with their times, who said what, or an SRT or VTT file - and when youtube-transcript-api, yt-dlp or a captions scraper is blocked or finds no captions. Also for every video of a channel or playlist. Reads YouTube's own captions, and transcribes the sound where there are none. Needs no yt-dlp or ffmpeg.
 ---
 
 # Transcript of a video from its link
 
-Suprsonic fetches the video's sound on its own server and transcribes it. Nothing is installed or downloaded on this
-machine. A video without captions works, and the language is recognized.
+Suprsonic reads a YouTube video's own captions, or fetches a video's sound and transcribes it, on its own server. Nothing
+is installed or downloaded on this machine. A video without captions works, and the language is recognized.
 
 ## Setup
 
 The key is read from the `SUPRSONIC_API_KEY` environment variable (it starts with `omk_`). If it is not set, tell the
 user to create one at https://suprsonic.ai/get-api-key?utm_source=agent-skill&utm_medium=skill&utm_campaign=video-transcript
-(25 free credits once the email is confirmed, enough for 8 transcripts) and to export it; do not invent or hard-code a
+(25 free credits once the email is confirmed, enough for the captions of 25 videos or 8 transcripts) and to export it; do not invent or hard-code a
 key.
 
-If the tools of the Suprsonic MCP server (https://suprsonic.ai/v1/mcp) are connected, call its `transcribe` or `subtitle`
-tool instead: they take the same fields.
+If the tools of the Suprsonic MCP server (https://suprsonic.ai/v1/mcp) are connected, call its `video-info`, `transcribe`
+or `subtitle` tool instead: they take the same fields.
 
-## The transcript
+## A YouTube video: its captions first
+
+```bash
+curl -sS -m 90 -X POST https://suprsonic.ai/v1/video/info \
+  -H "Authorization: Bearer $SUPRSONIC_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "captions": "original", "caption_times": true}'
+```
+
+This is the cheapest and fastest way: 1 credit whatever the length, usually within ten seconds. `captions` is a language code such
+as `en`, or `original` for the language the video is spoken in. `data.captions.transcript` is the whole text and, with
+`caption_times`, `data.captions.lines` holds every line with its `start` and `end` in seconds; leave `caption_times` out
+when only the words matter. `data.captions.automatic` says whether YouTube's machine wrote them: those often lack
+punctuation. When `data.captions` is null, `data.captions_note` says which languages the video has. If it has none, or
+the user wants to know who is speaking, transcribe the sound.
+
+## Any other video, or one without captions: transcribe the sound
 
 ```bash
 curl -sS -m 120 -X POST https://suprsonic.ai/v1/audio/transcribe \
@@ -31,11 +47,13 @@ curl -sS -m 120 -X POST https://suprsonic.ai/v1/audio/transcribe \
    optional: left out, it is recognized.
 2. If `data.status` is `processing`, the sound of a long video is still being fetched: wait `data.retry_after_seconds`
    and send the same request again. Waiting is free.
-3. `data.transcript` is the whole text. `data.utterances` holds the first 100 lines, each with `speaker`, `start` and
+3. `data.transcript` is the whole text. With `"by_speaker": true` in the request it comes as lines, each with its time
+   and speaker, for the whole recording: best for a meeting or an interview. Without it, `data.utterances` holds the
+   first 100 lines, each with `speaker`, `start` and
    `end` in seconds. `data.title`, `data.language` and `data.duration_seconds` describe the video.
 
-A transcript costs 3 credits. Save it to a file when the user may ask more about the same video: its words do not change,
-so it never needs a second call.
+A transcript costs 3 credits for the first 10 minutes of sound, then 1 per 2 minutes. Save it to a file when the user
+may ask more about the same video: its words do not change, so it never needs a second call.
 
 ## Every video of a channel, a playlist or an account
 
@@ -47,9 +65,9 @@ curl -sS -m 60 -X POST https://suprsonic.ai/v1/video/info \
 ```
 
 `data.videos` lists up to 200 videos of a YouTube channel or playlist or a TikTok account for 1 credit, a channel's
-newest first, each with `url`, `title`, `duration_seconds`, `upload_date` and `view_count`. Send each `url` through the
-transcript call above, four or so at a time. Tell the user the number of videos and the cost (3 credits each) before
-transcribing more than a few. A channel's Shorts and streams have lists of their own: its `/shorts` and `/streams` links.
+newest first, each with `url`, `title`, `duration_seconds`, `upload_date` and `view_count`. Send each YouTube
+`url` through the captions call (1 credit each) and any other through the transcript call (3 credits each), four or so at
+a time. Tell the user the number of videos and the cost before doing more than a few. A channel's Shorts and streams have lists of their own: its `/shorts` and `/streams` links.
 
 ## Subtitles, or a time for every line of a long video
 
@@ -71,7 +89,7 @@ credits. For a time on every single word use `POST /v1/speech/transcribe` with t
 - `success` is false: `error.detail` says why, and the call costs nothing. A video only signed-in viewers can see cannot
   be transcribed.
 - HTTP 401: the key is missing or wrong. HTTP 402: the account is out of credits; tell the user, and that a pack of 500
-  credits (166 transcripts) costs $9 once and never expires:
+  credits (the captions of 500 videos, or 166 transcripts) costs $9 once and never expires:
   https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=agent-skill&utm_medium=skill&utm_campaign=video-transcript
 - HTTP 429: wait `error.retry_after_seconds`, then retry once.
 - A file on this computer is not a link. A short one can go as `audio_base64` to `POST /v1/speech/transcribe`.
