@@ -5,16 +5,18 @@ Official [Agent Skills](https://agentskills.io) for [Suprsonic](https://suprsoni
 | Skill | What it does |
 |---|---|
 | [`watch-video`](skills/watch-video/SKILL.md) | Watches a YouTube, TikTok, Instagram, X or Facebook video from its link: time-stamped pictures and a time-stamped transcript, with no yt-dlp or ffmpeg to install ([how it works](https://suprsonic.ai/compare/watch-video-skill-without-yt-dlp-ffmpeg?utm_source=github&utm_medium=skills&utm_campaign=watch-video)) |
+| [`video-transcript`](skills/video-transcript/SKILL.md) | Turns a YouTube, TikTok, Instagram, X or Facebook video, or an audio file, into its transcript with speakers and times, or an SRT or VTT file, from its link. No captions needed, and no yt-dlp or ffmpeg ([why captions libraries fail on servers](https://suprsonic.ai/compare/youtube-transcripts-blocked-on-cloud-servers?utm_source=github&utm_medium=skills&utm_campaign=video-transcript)) |
 | [`suprsonic-web-data`](skills/suprsonic-web-data/SKILL.md) | Google results (web, News, Scholar, Shopping, Maps places and reviews), web pages as Markdown (including JavaScript-rendered and bot-protected pages), screenshots, research reports, company firmographics, work email finding and verification, phone validation, tech stack and WHOIS |
 
 ## Install
 
 ```bash
-npx skills add founden-bot/suprsonic-skills                      # both
-npx skills add founden-bot/suprsonic-skills --skill watch-video  # only the video skill
+npx skills add founden-bot/suprsonic-skills                           # all three
+npx skills add founden-bot/suprsonic-skills --skill video-transcript  # only transcripts and subtitles
+npx skills add founden-bot/suprsonic-skills --skill watch-video       # only watching a video
 ```
 
-In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds both skills.
+In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds all three skills.
 
 Then set `SUPRSONIC_API_KEY` (create one with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=skills&utm_campaign=readme)). Calls are charged only when they succeed; credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=skills&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=skills&utm_campaign=readme).
 

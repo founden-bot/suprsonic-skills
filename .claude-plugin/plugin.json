@@ -1,7 +1,7 @@
 {
   "name": "suprsonic-web-data",
-  "description": "27 live tools via Suprsonic API & MCP: Google search (web, News, Scholar, Shopping, Maps places & reviews), anti-bot web scraping to Markdown, watching, downloading & subtitling YouTube/TikTok/Instagram videos, screenshots, research, company/email enrichment, phone validation, PDF OCR, and voice ($9 Starter Pack or keyless x402/MPP).",
-  "version": "0.2.0",
+  "description": "27 live tools via Suprsonic API & MCP: Google search (web, News, Scholar, Shopping, Maps places & reviews), anti-bot web scraping to Markdown, watching, transcribing, downloading & subtitling YouTube/TikTok/Instagram videos, screenshots, research, company/email enrichment, phone validation, PDF OCR, and voice ($9 Starter Pack or keyless x402/MPP).",
+  "version": "0.3.0",
   "author": {
     "name": "Suprsonic",
     "email": "support@suprsonic.ai",
