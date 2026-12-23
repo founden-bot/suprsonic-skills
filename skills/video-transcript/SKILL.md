@@ -1,12 +1,12 @@
 ---
 name: video-transcript
-description: Get the transcript or subtitles of a video from its link, or of an audio file. Use when the user gives a YouTube, TikTok, Instagram, X, Facebook or other public video link and wants the words - a transcript, a summary of what is said, quotes with their times, who said what, or an SRT or VTT file - and when youtube-transcript-api, yt-dlp or a captions scraper is blocked or finds no captions. Also for every video of a channel or playlist. Reads YouTube's own captions, and transcribes the sound where there are none. Needs no yt-dlp or ffmpeg.
+description: Get the transcript or subtitles of a video from its link, or of an audio file. Use when the user gives a YouTube, TikTok, Instagram, X, Facebook or other public video link and wants the words - a transcript, a summary of what is said, quotes with their times, who said what, or an SRT or VTT file - and when youtube-transcript-api, yt-dlp or a captions scraper is blocked or finds no captions. Also for every video of a channel or playlist. Reads the captions YouTube and TikTok have, and transcribes the sound where there are none. Needs no yt-dlp or ffmpeg.
 ---
 
 # Transcript of a video from its link
 
-Suprsonic reads a YouTube video's own captions, or fetches a video's sound and transcribes it, on its own server. Nothing
-is installed or downloaded on this machine. A video without captions works, and the language is recognized.
+Suprsonic reads the captions a YouTube video or a TikTok has, or fetches a video's sound and transcribes it, on its own
+server. Nothing is installed or downloaded on this machine. A video without captions works, and the language is recognized.
 
 ## Setup
 
@@ -18,7 +18,7 @@ key.
 If the tools of the Suprsonic MCP server (https://suprsonic.ai/v1/mcp) are connected, call its `video-info`, `transcribe`
 or `subtitle` tool instead: they take the same fields.
 
-## A YouTube video: its captions first
+## A YouTube video or a TikTok: its captions first
 
 ```bash
 curl -sS -m 90 -X POST https://suprsonic.ai/v1/video/info \
@@ -30,9 +30,9 @@ curl -sS -m 90 -X POST https://suprsonic.ai/v1/video/info \
 This is the cheapest and fastest way: 1 credit whatever the length, usually within ten seconds. `captions` is a language code such
 as `en`, or `original` for the language the video is spoken in. `data.captions.transcript` is the whole text and, with
 `caption_times`, `data.captions.lines` holds every line with its `start` and `end` in seconds; leave `caption_times` out
-when only the words matter. `data.captions.automatic` says whether YouTube's machine wrote them: those often lack
-punctuation. When `data.captions` is null, `data.captions_note` says which languages the video has. If it has none, or
-the user wants to know who is speaking, transcribe the sound.
+when only the words matter. `data.captions.automatic` says whether the site's machine wrote them: those often lack
+punctuation. When `data.captions` is null, `data.captions_note` says which languages the video has. If it has none (about
+a third of TikToks, mostly those without speech), or the user wants to know who is speaking, transcribe the sound.
 
 ## Any other video, or one without captions: transcribe the sound
 
@@ -65,9 +65,9 @@ curl -sS -m 60 -X POST https://suprsonic.ai/v1/video/info \
 ```
 
 `data.videos` lists up to 200 videos of a YouTube channel or playlist or a TikTok account for 1 credit, a channel's
-newest first, each with `url`, `title`, `duration_seconds`, `upload_date` and `view_count`. Send each YouTube
-`url` through the captions call (1 credit each) and any other through the transcript call (3 credits each), four or so at
-a time. Tell the user the number of videos and the cost before doing more than a few. A channel's Shorts and streams have lists of their own: its `/shorts` and `/streams` links.
+newest first, each with `url`, `title`, `duration_seconds`, `upload_date` and `view_count`. Send each
+YouTube or TikTok `url` through the captions call (1 credit each) and any other through the transcript call (3 credits
+each), four or so at a time. Tell the user the number of videos and the cost before doing more than a few. A channel's Shorts and streams have lists of their own: its `/shorts` and `/streams` links.
 
 ## Subtitles, or a time for every line of a long video
 

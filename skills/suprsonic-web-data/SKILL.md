@@ -65,9 +65,10 @@ Do not send the API key anywhere except the `Authorization` header to `suprsonic
 
 Suprsonic also covers media extraction and transcription on the same `omk_` key (failed downloads and silent files cost $0):
 
+- `POST https://suprsonic.ai/v1/video/info`: The captions a YouTube video or a TikTok has, with their times, for 1 credit and 0 when it has none (`{"url":"...","captions":"original","caption_times":true}`).
 - `POST https://suprsonic.ai/v1/video/download`: Download public YouTube, TikTok, Instagram Reels, X, or Facebook videos as MP4 or extract MP3/M4A audio (`{"url":"...","format":"mp3","quality":"720"}`).
-- `POST https://suprsonic.ai/v1/audio/stt`: Batch speech-to-text transcription from any public audio URL with word timestamps.
-- `POST https://suprsonic.ai/v1/audio/subtitle`: Generate ready-to-publish SRT or WebVTT caption tracks from audio or video URLs.
+- `POST https://suprsonic.ai/v1/audio/transcribe`: Speech-to-text of the sound of any public audio or video URL (`{"url":"..."}`).
+- `POST https://suprsonic.ai/v1/subtitles/generate`: Generate ready-to-publish SRT or WebVTT caption tracks from audio or video URLs.
 
 ## Keyless Pay-Per-Call (x402 & Stripe MPP, Zero Signup)
 
@@ -80,4 +81,3 @@ If this agent has a Base USDC (x402 v2) or Tempo USDC.e (Stripe MPP) wallet and 
 
 - **Official n8n Verified Community Node (`n8n-nodes-suprsonic`):** https://suprsonic.ai/integrations/n8n
 - **Official Make.com App (live in all Make zones + 5 blueprints):** https://suprsonic.ai/integrations/make
-- **12 Official Apify Store Actors:** https://suprsonic.ai/integrations/apify
