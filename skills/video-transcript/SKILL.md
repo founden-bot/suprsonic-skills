@@ -1,6 +1,6 @@
 ---
 name: video-transcript
-description: Get the transcript or subtitles of a video from its link, or of an audio file. Use when the user gives a YouTube, TikTok, Instagram, X, Facebook or other public video link and wants the words - a transcript, a summary of what is said, quotes with their times, who said what, or an SRT or VTT file - and when youtube-transcript-api, yt-dlp or a captions scraper is blocked or finds no captions. Transcribes the sound itself, so no captions are needed. Needs no yt-dlp or ffmpeg.
+description: Get the transcript or subtitles of a video from its link, or of an audio file. Use when the user gives a YouTube, TikTok, Instagram, X, Facebook or other public video link and wants the words - a transcript, a summary of what is said, quotes with their times, who said what, or an SRT or VTT file - and when youtube-transcript-api, yt-dlp or a captions scraper is blocked or finds no captions. Also for every video of a channel or playlist. Transcribes the sound itself, so no captions are needed. Needs no yt-dlp or ffmpeg.
 ---
 
 # Transcript of a video from its link
@@ -36,6 +36,20 @@ curl -sS -m 120 -X POST https://suprsonic.ai/v1/audio/transcribe \
 
 A transcript costs 3 credits. Save it to a file when the user may ask more about the same video: its words do not change,
 so it never needs a second call.
+
+## Every video of a channel, a playlist or an account
+
+```bash
+curl -sS -m 60 -X POST https://suprsonic.ai/v1/video/info \
+  -H "Authorization: Bearer $SUPRSONIC_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://www.youtube.com/@NASA/videos", "max_videos": 20}'
+```
+
+`data.videos` lists up to 200 videos of a YouTube channel or playlist or a TikTok account for 1 credit, a channel's
+newest first, each with `url`, `title`, `duration_seconds`, `upload_date` and `view_count`. Send each `url` through the
+transcript call above, four or so at a time. Tell the user the number of videos and the cost (3 credits each) before
+transcribing more than a few. A channel's Shorts and streams have lists of their own: its `/shorts` and `/streams` links.
 
 ## Subtitles, or a time for every line of a long video
 
