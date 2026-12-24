@@ -53,8 +53,9 @@ https://suprsonic.ai/v1/openapi.json). Read it when a job is not in the table ab
 ## Errors
 
 - HTTP 401: the key is missing, wrong or revoked. Ask the user to check `SUPRSONIC_API_KEY`.
-- HTTP 402: the account is out of credits. Tell the user, and give them the link to add credits once, with no
-  subscription (packs from $9 that never expire):
+- HTTP 402: the account is out of credits. Give the user the answer's `detail.tell_user`: it says what to do, with a
+  link that opens the checkout without signing in. If it is missing, credits are added once, with no subscription
+  (packs from $9 that never expire):
   https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=agent-skill&utm_medium=skill&utm_campaign=out_of_credits
 - HTTP 429: wait the number of seconds in `error.retry_after_seconds`, then retry once.
 - `error.is_retriable` true: retry once; false: change the request as `error.detail` says.
