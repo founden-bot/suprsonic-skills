@@ -32,7 +32,7 @@ Suprsonic API calls and outputs may be used inside your own products, apps, agen
 
 ## Keyless Pay-Per-Call for Autonomous Agents (x402 & Stripe MPP)
 
-Prefer zero signup and zero API keys for autonomous agents? All 26 core Suprsonic capabilities (Google Search & Maps, JS web scrape, screenshots, B2B email/company enrichment, PDF/invoice extraction, TTS, transcription, images, background removal, and code execution) also accept instant per-call USDC payments at `$0.01-$0.09/call` over **x402 v2 (Base USDC, Coinbase CDP Bazaar)** and **Stripe MPP (Tempo USDC.e)** with settle-after-call protection (failed upstream calls are never settled):
+Prefer zero signup and zero API keys for autonomous agents? All 28 core Suprsonic capabilities (video download & clipping, video watch, video ad creative breakdown, Google Search & Maps, JS web scrape, screenshots, B2B email/company enrichment, PDF/invoice extraction, TTS, transcription, images, background removal, and code execution) also accept instant per-call USDC payments at `$0.01-$0.18/call` over **x402 v2 (Base USDC, Coinbase CDP Bazaar)** and **Stripe MPP (Tempo USDC.e)** with settle-after-call protection (failed upstream calls are never settled):
 
 ```bash
 npx mppx https://suprsonic.ai/api/pay/search -X POST -H "Content-Type: application/json" \
@@ -41,7 +41,7 @@ npx mppx https://suprsonic.ai/api/pay/search -X POST -H "Content-Type: applicati
 
 Docs & machine discovery: [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) | [OpenAPI](https://suprsonic.ai/openapi.json) | [.well-known/x402](https://suprsonic.ai/.well-known/x402) | [llms.txt](https://suprsonic.ai/llms.txt)
 
-New media pay-per-call routes live alongside search/scrape: `POST https://suprsonic.ai/api/pay/video-download` ($0.08), `POST https://suprsonic.ai/api/pay/subtitle` ($0.04), and `POST https://suprsonic.ai/api/pay/stt` ($0.03): wait-free via x402 (Base USDC) or Stripe MPP (Tempo USDC.e).
+Video & media pay-per-call routes live alongside search/scrape: `POST https://suprsonic.ai/api/pay/ad-breakdown` ($0.18), `POST https://suprsonic.ai/api/pay/video-watch` ($0.12), `POST https://suprsonic.ai/api/pay/video-download` ($0.08, optional `start_seconds`/`end_seconds` clipping), `POST https://suprsonic.ai/api/pay/subtitle` ($0.04), and `POST https://suprsonic.ai/api/pay/stt` ($0.03) via x402 (Base USDC) or Stripe MPP (Tempo USDC.e).
 
 ### Official Integrations & Agent Protocols
 - **Official n8n Verified Community Node** (approved for n8n Cloud and self-hosted): search **Suprsonic** (`n8n-nodes-suprsonic`) in n8n or download ready-to-import workflow JSON blueprints at [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n).
@@ -49,7 +49,7 @@ New media pay-per-call routes live alongside search/scrape: `POST https://suprso
 - **Remote MCP Server**: `https://suprsonic.ai/v1/mcp` (OAuth 2.1 / API key; Official MCP Registry: `ai.suprsonic/mcp`).
 - **Keyless x402 / MPP MCP Server**: `POST https://suprsonic.ai/api/pay/mcp` (no signup or API key; `initialize` & `tools/list` free, unpaid `tools/call` returns HTTP 402 Base USDC / Tempo USDC.e).
 - **A2A v0.3 Agent Endpoint**: `https://suprsonic.ai/a2a` (`/.well-known/agent-card.json`, verified on A2A Registry & Agentry).
-- **26 Keyless HTTP 402 Endpoints**: `$0.01-$0.09/call` via x402 (Base USDC) and Stripe MPP ([catalog](https://suprsonic.ai/pay-per-call) | [x402 v2 Bazaar](https://suprsonic.ai/discovery/resources)).
+- **28 Keyless HTTP 402 Endpoints**: `$0.01-$0.18/call` via x402 (Base USDC) and Stripe MPP ([catalog](https://suprsonic.ai/pay-per-call) | [x402 v2 Bazaar](https://suprsonic.ai/discovery/resources)).
 
 ## Independent 2026 API Benchmarks (Live Production Telemetry)
 
