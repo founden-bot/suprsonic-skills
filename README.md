@@ -78,3 +78,4 @@ First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic
 - [Best Unified APIs for AI Agents in 2026 (One Key)](https://suprsonic.ai/articles/best-unified-apis-for-ai-agents-in-2026-one-key) (28 APIs + Hosted MCP + keyless x402)
 - [Best Web Search APIs for AI Agents (2026)](https://suprsonic.ai/articles/best-web-search-apis-for-ai-agents-2026) ($3/1K Google SERP, 99.7% completion, [API page](https://suprsonic.ai/apis/search))
 - [Top 10 Scraping APIs for AI Agents (2026)](https://suprsonic.ai/articles/top-10-scraping-apis-for-ai-agents-2026) ($1/1K Fast, $5/1K Standard JS, [API page](https://suprsonic.ai/apis/scrape))
+| `people-enrichment` | Enrich LinkedIn URLs or name + company into structured career profiles (3 cr / $0.04 x402, $0 on misses) | [suprsonic.ai/people-enrichment](https://suprsonic.ai/people-enrichment) |
