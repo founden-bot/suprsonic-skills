@@ -15,11 +15,14 @@ Official [Agent Skills](https://agentskills.io) for [Suprsonic](https://suprsoni
 | [`background-removal`](skills/background-removal/SKILL.md) | Removes backgrounds from product photos and portraits at full resolution (up to 25 MP) into transparent PNG, WebP, or white-background JPG ([live tool](https://suprsonic.ai/background-remover?utm_source=github&utm_medium=skills&utm_campaign=background-removal)) |
 | [`file-converter`](skills/file-converter/SKILL.md) | Converts 17 formats across 55+ pairs (PDF to Markdown/TXT/HTML/PNG, DOCX/HTML/Web/EPUB to PDF, XLSX/CSV to JSON, HEIC/SVG to PNG/WebP) ([live tool](https://suprsonic.ai/file-converter?utm_source=github&utm_medium=skills&utm_campaign=file-converter)) |
 | [`json-extractor`](skills/json-extractor/SKILL.md) | Scrapes any public webpage URL or raw text directly into typed JSON matching a plain-English prompt or JSON Schema ([live tool](https://suprsonic.ai/json-extractor?utm_source=github&utm_medium=skills&utm_campaign=json-extractor)) |
+| [`deep-research`](skills/deep-research/SKILL.md) | Autonomous multi-step web, news, and academic search, scraping, entity enrichment, and cited Markdown/JSON synthesis ([live tool](https://suprsonic.ai/deep-research?utm_source=github&utm_medium=skills&utm_campaign=deep-research)) |
+| [`text-to-speech`](skills/text-to-speech/SKILL.md) | Natural MP3 & raw PCM speech synthesis across 105+ voices and 7 languages with Deepgram Aura-2 + ElevenLabs failover ([live tool](https://suprsonic.ai/text-to-speech?utm_source=github&utm_medium=skills&utm_campaign=text-to-speech)) |
+| [`ai-image-generator`](skills/ai-image-generator/SKILL.md) | Generates grounded 512px to 4K imagery and reference-guided visuals returning base64 JSON ([live tool](https://suprsonic.ai/ai-image-generator?utm_source=github&utm_medium=skills&utm_campaign=ai-image-generator)) |
 
 ## Install
 
 ```bash
-npx skills add founden-bot/suprsonic-skills                             # all eleven
+npx skills add founden-bot/suprsonic-skills                             # all fourteen
 npx skills add founden-bot/suprsonic-skills --skill video-ad-breakdown  # video ad creative breakdowns
 npx skills add founden-bot/suprsonic-skills --skill video-clip          # frame-accurate video clipping
 npx skills add founden-bot/suprsonic-skills --skill video-subtitle      # SRT & WebVTT subtitle generation
@@ -27,7 +30,7 @@ npx skills add founden-bot/suprsonic-skills --skill video-transcript    # only t
 npx skills add founden-bot/suprsonic-skills --skill watch-video         # only watching a video
 ```
 
-In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds all eleven skills.
+In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds all fourteen skills.
 
 Then set `SUPRSONIC_API_KEY` (create one with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=skills&utm_campaign=readme)). Calls are charged only when they succeed; credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=skills&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=skills&utm_campaign=readme).
 
