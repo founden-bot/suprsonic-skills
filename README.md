@@ -18,11 +18,13 @@ Official [Agent Skills](https://agentskills.io) for [Suprsonic](https://suprsoni
 | [`deep-research`](skills/deep-research/SKILL.md) | Autonomous multi-step web, news, and academic search, scraping, entity enrichment, and cited Markdown/JSON synthesis ([live tool](https://suprsonic.ai/deep-research?utm_source=github&utm_medium=skills&utm_campaign=deep-research)) |
 | [`text-to-speech`](skills/text-to-speech/SKILL.md) | Natural MP3 & raw PCM speech synthesis across 105+ voices and 7 languages with Deepgram Aura-2 + ElevenLabs failover ([live tool](https://suprsonic.ai/text-to-speech?utm_source=github&utm_medium=skills&utm_campaign=text-to-speech)) |
 | [`ai-image-generator`](skills/ai-image-generator/SKILL.md) | Generates grounded 512px to 4K imagery and reference-guided visuals returning base64 JSON ([live tool](https://suprsonic.ai/ai-image-generator?utm_source=github&utm_medium=skills&utm_campaign=ai-image-generator)) |
+| [`sound-effects`](skills/sound-effects/SKILL.md) | Synthesizes custom sound effects, foley, UI chimes, and ambient loops (0.5s to 22s) as MP3 or PCM ([live tool](https://suprsonic.ai/sound-effects-generator?utm_source=github&utm_medium=skills&utm_campaign=sound-effects)) |
+| [`domain-checker`](skills/domain-checker/SKILL.md) | Checks live bulk domain availability & registration prices for up to 50 domains, searches 50+ TLDs, or generates verified brandable domain ideas ([live tool](https://suprsonic.ai/domain-checker?utm_source=github&utm_medium=skills&utm_campaign=domain-checker)) |
 
 ## Install
 
 ```bash
-npx skills add founden-bot/suprsonic-skills                             # all fourteen
+npx skills add founden-bot/suprsonic-skills                             # all sixteen
 npx skills add founden-bot/suprsonic-skills --skill video-ad-breakdown  # video ad creative breakdowns
 npx skills add founden-bot/suprsonic-skills --skill video-clip          # frame-accurate video clipping
 npx skills add founden-bot/suprsonic-skills --skill video-subtitle      # SRT & WebVTT subtitle generation
@@ -30,7 +32,7 @@ npx skills add founden-bot/suprsonic-skills --skill video-transcript    # only t
 npx skills add founden-bot/suprsonic-skills --skill watch-video         # only watching a video
 ```
 
-In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds all fourteen skills.
+In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds all sixteen skills.
 
 Then set `SUPRSONIC_API_KEY` (create one with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=skills&utm_campaign=readme)). Calls are charged only when they succeed; credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=skills&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=skills&utm_campaign=readme).
 
