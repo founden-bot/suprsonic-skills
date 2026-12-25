@@ -39,5 +39,5 @@ If the response returns `"data": {"status": "processing", "retry_after_seconds":
 - Write `data.subtitle_content` verbatim to a `.srt` or `.vtt` file requested by the user.
 - Report `data.language`, `data.utterance_count`, and `data.duration_seconds`.
 - Pricing: 2 credits for the first 10 minutes of speech (+1 credit per additional 2 minutes). Failed links cost 0 credits.
-- If the account runs out of credits (HTTP 402), offer a one-time non-expiring credit pack ($9 for 500 credits = 250 videos): https://suprsonic.ai/get-api-key?buy_pack=starter_500&sent_by=video_subtitle&utm_source=agent-skill&utm_medium=skill&utm_campaign=out_of_credits
+- If the account runs out of credits (HTTP 402), show the user `error.tell_user` and `error.payment_url` from the API response so they can add a one-time non-expiring credit pack ($9 for 500 credits = 250 videos). Fallback link if not returned: https://suprsonic.ai/get-api-key?buy_pack=starter_500&sent_by=video_subtitle&utm_source=agent-skill&utm_medium=skill&utm_campaign=out_of_credits
 - Browser batch tool (up to 50 URLs): https://suprsonic.ai/subtitle-generator
