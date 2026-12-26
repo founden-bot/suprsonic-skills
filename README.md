@@ -87,3 +87,10 @@ First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic
 | `website-tech-stack` | Detect a website's CMS, frontend frameworks, analytics, payment stack, WHOIS, DNS, SPF/DMARC, and SSL metadata ($2/1k balance, 2 cr, $0.01 x402). | [suprsonic.ai/website-tech-stack](https://suprsonic.ai/website-tech-stack) |
 | `url-to-markdown` | Scrape any public webpage or JS-rendered SPA into clean LLM-ready Markdown with optional stealth anti-bot mode (1 cr fast / $1 per 1k balance, $0.01 x402). | [suprsonic.ai/url-to-markdown](https://suprsonic.ai/url-to-markdown) |
 | `audio-transcriber` | Transcribe any public YouTube, TikTok, Instagram, podcast, or direct MP3/WAV/M4A URL with speaker diarization and timestamps (3 cr per 10 min, $0.05 x402, $0 on failures). | [suprsonic.ai/audio-transcriber](https://suprsonic.ai/audio-transcriber) |
+
+## Zero-Login Playground, Focused MCP Servers & Multi-Framework Starters
+
+- **Try live without signing in:** [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=github&utm_medium=suprsonic-skills)
+- **Hosted Streamable HTTP MCP (all 29 tools):** `https://suprsonic.ai/v1/mcp` or focused endpoints `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, `/v1/mcp/video`, plus keyless x402 `/api/pay/mcp`
+- **9-Framework Starter Cookbook (Vercel AI SDK, OpenAI Agents SDK, Google ADK, CrewAI, LangChain, PydanticAI, n8n):** [github.com/founden-bot/suprsonic-mcp-cookbook](https://github.com/founden-bot/suprsonic-mcp-cookbook)
+- **Pricing ($0 on failed calls):** 25 free credits on email confirmation (no card) at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=suprsonic-skills), non-expiring packs from [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=suprsonic-skills), Pro $29/mo (7-day / 300-credit free trial) at [suprsonic.ai/plans](https://suprsonic.ai/plans), or [$290 Pro Annual Pass (24,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=suprsonic-skills).
