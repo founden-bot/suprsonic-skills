@@ -16,6 +16,7 @@ The [free preview](skills/url-to-markdown/SKILL.md) needs no credentials. It rea
 
 | Skill | What it does |
 |---|---|
+| [`video-downloader`](skills/video-downloader/SKILL.md) | Downloads a video or its sound from YouTube, Shorts, TikTok, Instagram, Facebook, X or Vimeo: one link, a list, a playlist or a channel, as MP4, MP3 or M4A. Free on your own computer. On a server or in a sandbox YouTube refuses, one sign-in link brings the refused videos too ([where it works](https://suprsonic.ai/articles/yt-dlp-sign-in-to-confirm-youre-not-a-bot-server?utm_source=github&utm_medium=skills)). |
 | [`async-video-download`](skills/async-video-download/SKILL.md) | Add MP4 or M4A downloads to a Node.js worker. Start a job, save its ID, then pick it up in a later request. Pause on low credit and resume after a refill. |
 | [`watch-video`](skills/watch-video/SKILL.md) | Watches a YouTube, TikTok, Instagram, X or Facebook video from its link: time-stamped pictures and a time-stamped transcript, with no yt-dlp or ffmpeg to install ([how it works](https://suprsonic.ai/compare/watch-video-skill-without-yt-dlp-ffmpeg?utm_source=github&utm_medium=skills&utm_campaign=watch-video)) |
 | [`video-transcript`](skills/video-transcript/SKILL.md) | Turns a YouTube, TikTok, Instagram, X or Facebook video, or an audio file, into its transcript with speakers and times, or an SRT or VTT file, from its link. No captions needed, and no yt-dlp or ffmpeg ([why captions libraries fail on servers](https://suprsonic.ai/compare/youtube-transcripts-blocked-on-cloud-servers?utm_source=github&utm_medium=skills&utm_campaign=video-transcript)) |
@@ -38,6 +39,7 @@ The [free preview](skills/url-to-markdown/SKILL.md) needs no credentials. It rea
 
 ```bash
 npx skills add founden-bot/suprsonic-skills                             # full collection
+npx skills add founden-bot/suprsonic-skills --skill video-downloader    # download videos from a link
 npx skills add founden-bot/suprsonic-skills --skill async-video-download  # Node.js job queues
 npx skills add founden-bot/suprsonic-skills --skill video-ad-breakdown  # video ad creative breakdowns
 npx skills add founden-bot/suprsonic-skills --skill video-clip          # frame-accurate video clipping
