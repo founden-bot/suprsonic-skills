@@ -4,6 +4,9 @@
     "name": "Suprsonic",
     "email": "support@suprsonic.ai"
   },
+  "metadata": {
+    "description": "Suprsonic tools for web research, Markdown, video, enrichment and speech. Try one public page before creating a key."
+  },
   "plugins": [
     {
       "name": "suprsonic-web-data",

@@ -2,6 +2,18 @@
 
 Official [Agent Skills](https://agentskills.io) for [Suprsonic](https://suprsonic.ai/integrations?utm_source=github&utm_medium=skills&utm_campaign=readme), so Claude Code, Codex and other skill-aware agents know when and how to call the Suprsonic API.
 
+## Try a public URL without a key
+
+Give a coding assistant a documentation page and check a specific passage against the source. This example writes the Python documentation to a Markdown file. Look for `pairwise`, then replace the URL with a public page you use.
+
+```sh
+npx pi-web-to-markdown 'https://docs.python.org/3/library/itertools.html' > itertools.md
+```
+
+The [free preview](skills/url-to-markdown/SKILL.md) needs no credentials. It reads static HTML and flags incomplete output. [Install just this tool in Claude Code, Gemini CLI, Pi or Perplexity](https://github.com/founden-bot/pi-web-to-markdown) or [run a list of URLs in your browser](https://suprsonic.ai/batch?workflow=web-scrape&utm_source=agent-skill&utm_medium=readme).
+
+## Available skills
+
 | Skill | What it does |
 |---|---|
 | [`watch-video`](skills/watch-video/SKILL.md) | Watches a YouTube, TikTok, Instagram, X or Facebook video from its link: time-stamped pictures and a time-stamped transcript, with no yt-dlp or ffmpeg to install ([how it works](https://suprsonic.ai/compare/watch-video-skill-without-yt-dlp-ffmpeg?utm_source=github&utm_medium=skills&utm_campaign=watch-video)) |
@@ -24,7 +36,7 @@ Official [Agent Skills](https://agentskills.io) for [Suprsonic](https://suprsoni
 ## Install
 
 ```bash
-npx skills add founden-bot/suprsonic-skills                             # all sixteen
+npx skills add founden-bot/suprsonic-skills                             # full collection
 npx skills add founden-bot/suprsonic-skills --skill video-ad-breakdown  # video ad creative breakdowns
 npx skills add founden-bot/suprsonic-skills --skill video-clip          # frame-accurate video clipping
 npx skills add founden-bot/suprsonic-skills --skill video-subtitle      # SRT & WebVTT subtitle generation
@@ -32,9 +44,13 @@ npx skills add founden-bot/suprsonic-skills --skill video-transcript    # only t
 npx skills add founden-bot/suprsonic-skills --skill watch-video         # only watching a video
 ```
 
-In Claude Code you can also add it as a plugin marketplace: `/plugin marketplace add founden-bot/suprsonic-skills`, then install `suprsonic-web-data`, which holds all sixteen skills.
+In Claude Code, install the collection with one command.
 
-Then set `SUPRSONIC_API_KEY` (create one with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=skills&utm_campaign=readme)). Calls are charged only when they succeed; credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=skills&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=skills&utm_campaign=readme).
+```text
+/plugin install suprsonic-web-data --marketplace founden-bot/suprsonic-skills
+```
+
+For authenticated calls, set `SUPRSONIC_API_KEY` (create one with 25 free credits at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=skills&utm_campaign=readme)). Calls are charged only when they succeed; credits are bought once, with no subscription, and never expire: [$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=skills&utm_campaign=readme), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=github&utm_medium=skills&utm_campaign=readme).
 
 The web-data skill reads the current list of capabilities and prices from https://suprsonic.ai/llms.txt, so it stays right as the API grows. Contact: support@suprsonic.ai.
 
@@ -85,7 +101,7 @@ First-hand latency, completion rate, and cost-per-1,000 comparisons of Suprsonic
 | `phone-validator` | Validate any international phone number into E.164 format, country, carrier, and line type (mobile/landline/VoIP) via REST or keyless x402 ($0.01). | [suprsonic.ai/phone-validator](https://suprsonic.ai/phone-validator) |
 | `website-screenshot` | Capture full-page desktop or mobile PNG screenshots of any public URL with automatic Anchor Browser to Firecrawl failover (1 cr, $0.01 x402, $0 on failures). | [suprsonic.ai/website-screenshot](https://suprsonic.ai/website-screenshot) |
 | `website-tech-stack` | Detect a website's CMS, frontend frameworks, analytics, payment stack, WHOIS, DNS, SPF/DMARC, and SSL metadata ($2/1k balance, 2 cr, $0.01 x402). | [suprsonic.ai/website-tech-stack](https://suprsonic.ai/website-tech-stack) |
-| `url-to-markdown` | Scrape any public webpage or JS-rendered SPA into clean LLM-ready Markdown with optional stealth anti-bot mode (1 cr fast / $1 per 1k balance, $0.01 x402). | [suprsonic.ai/url-to-markdown](https://suprsonic.ai/url-to-markdown) |
+| [`url-to-markdown`](skills/url-to-markdown/SKILL.md) | Preview one static page without a key, render JavaScript, or save a batch of docs. | [Try a URL](https://suprsonic.ai/url-to-markdown?utm_source=agent-skill&utm_medium=readme) |
 | `audio-transcriber` | Transcribe any public YouTube, TikTok, Instagram, podcast, or direct MP3/WAV/M4A URL with speaker diarization and timestamps (3 cr per 10 min, $0.05 x402, $0 on failures). | [suprsonic.ai/audio-transcriber](https://suprsonic.ai/audio-transcriber) |
 
 ## Zero-Login Playground, Focused MCP Servers & Multi-Framework Starters
