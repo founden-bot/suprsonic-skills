@@ -41,6 +41,6 @@ curl -sS -m 180 -X POST https://suprsonic.ai/v1/video/ad-breakdown \
 ## When It Does Not Work
 
 - `success` is false: `error.detail` explains why and costs 0 credits.
-- HTTP 402: pass the user `error.tell_user` (or `error.payment_url`) so they can top up without signing in ($9 Starter Pack = 500 credits = 62 ads, never expire).
+- HTTP 402: pass the user `error.tell_user` (or `error.payment_url`) so they can top up without signing in ($9 Starter Pack = 500 credits = 62 ads, valid for 12 months).
 
 Send the key only in the `Authorization` header to `suprsonic.ai`, and never print it.

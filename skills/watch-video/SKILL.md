@@ -58,7 +58,7 @@ second apart.
   be watched.
 - HTTP 401: the key is missing or wrong. HTTP 402: the account is out of credits; give the user the
   answer's `detail.tell_user`, whose link opens the checkout without signing in. If it is missing: a pack of 500 credits
-  (100 parts) costs $9 once and never expires,
+  (100 parts) costs $9 once, valid for 12 months,
   https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=agent-skill-watch-video&utm_medium=skill&utm_campaign=out_of_credits
 - HTTP 429: wait `error.retry_after_seconds`, then retry once.
 - A file on this computer is not a link: this skill cannot open it.

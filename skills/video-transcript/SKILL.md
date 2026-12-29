@@ -90,7 +90,7 @@ credits. For a time on every single word use `POST /v1/speech/transcribe` with t
   be transcribed.
 - HTTP 401: the key is missing or wrong. HTTP 402: the account is out of credits; give the user the
   answer's `detail.tell_user`, whose link opens the checkout without signing in. If it is missing: a pack of 500 credits
-  (the captions of 500 videos, or 166 transcripts) costs $9 once and never expires,
+  (the captions of 500 videos, or 166 transcripts) costs $9 once, valid for 12 months,
   https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=agent-skill-video-transcript&utm_medium=skill&utm_campaign=out_of_credits
 - HTTP 429: wait `error.retry_after_seconds`, then retry once.
 - A file on this computer is not a link. A short one can go as `audio_base64` to `POST /v1/speech/transcribe`.
