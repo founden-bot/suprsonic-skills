@@ -16,6 +16,7 @@ The [free preview](skills/url-to-markdown/SKILL.md) needs no credentials. It rea
 
 | Skill | What it does |
 |---|---|
+| [`async-video-download`](skills/async-video-download/SKILL.md) | Add MP4 or M4A downloads to a Node.js worker. Start a job, save its ID, then pick it up in a later request. Pause on low credit and resume after a refill. |
 | [`watch-video`](skills/watch-video/SKILL.md) | Watches a YouTube, TikTok, Instagram, X or Facebook video from its link: time-stamped pictures and a time-stamped transcript, with no yt-dlp or ffmpeg to install ([how it works](https://suprsonic.ai/compare/watch-video-skill-without-yt-dlp-ffmpeg?utm_source=github&utm_medium=skills&utm_campaign=watch-video)) |
 | [`video-transcript`](skills/video-transcript/SKILL.md) | Turns a YouTube, TikTok, Instagram, X or Facebook video, or an audio file, into its transcript with speakers and times, or an SRT or VTT file, from its link. No captions needed, and no yt-dlp or ffmpeg ([why captions libraries fail on servers](https://suprsonic.ai/compare/youtube-transcripts-blocked-on-cloud-servers?utm_source=github&utm_medium=skills&utm_campaign=video-transcript)) |
 | [`video-ad-breakdown`](skills/video-ad-breakdown/SKILL.md) | Reverse-engineers a TikTok, Instagram Reels, YouTube or Facebook video ad into its hook, script, transcript, pacing, visual beats and scene-by-scene storyboard ([live tool](https://suprsonic.ai/ad-breakdown?utm_source=github&utm_medium=skills&utm_campaign=video-ad-breakdown)) |
@@ -37,6 +38,7 @@ The [free preview](skills/url-to-markdown/SKILL.md) needs no credentials. It rea
 
 ```bash
 npx skills add founden-bot/suprsonic-skills                             # full collection
+npx skills add founden-bot/suprsonic-skills --skill async-video-download  # Node.js job queues
 npx skills add founden-bot/suprsonic-skills --skill video-ad-breakdown  # video ad creative breakdowns
 npx skills add founden-bot/suprsonic-skills --skill video-clip          # frame-accurate video clipping
 npx skills add founden-bot/suprsonic-skills --skill video-subtitle      # SRT & WebVTT subtitle generation
