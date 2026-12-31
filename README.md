@@ -12,6 +12,21 @@ npx pi-web-to-markdown 'https://docs.python.org/3/library/itertools.html' > iter
 
 The [free preview](skills/url-to-markdown/SKILL.md) needs no credentials. It reads static HTML and flags incomplete output. [Install just this tool in Claude Code, Gemini CLI, Pi or Perplexity](https://github.com/founden-bot/pi-web-to-markdown) or [run a list of URLs in your browser](https://suprsonic.ai/batch?workflow=web-scrape&utm_source=agent-skill&utm_medium=readme).
 
+## Pick videos to save with OpenClaw
+
+Ask OpenClaw to list the first five videos in your public playlist, compare lengths and quote the two shortest as MP4s.
+The listing costs one credit. You see the download price before you approve it. A free example in the
+[OpenClaw skill](clawhub/suprsonic-video/SKILL.md) shows how two YouTube links can point to the same file.
+
+```sh
+git clone --depth 1 https://github.com/founden-bot/suprsonic-skills.git
+openclaw skills install ./suprsonic-skills/clawhub/suprsonic-video
+```
+
+[Get a key](https://suprsonic.ai/get-api-key?starter=video_download&utm_source=github&utm_medium=readme&utm_campaign=suprsonic_video)
+and [connect the three video tools](clawhub/suprsonic-video/SKILL.md#connect-once).
+The skill runs through Suprsonic's hosted MCP server. Only use videos you have permission to save.
+
 ## Available skills
 
 | Skill | What it does |
