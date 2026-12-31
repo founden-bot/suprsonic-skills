@@ -18,6 +18,14 @@ Ask OpenClaw to list the first five videos in your public playlist, compare leng
 The listing costs one credit. You see the download price before you approve it. A free example in the
 [OpenClaw skill](clawhub/suprsonic-video/SKILL.md) shows how two YouTube links can point to the same file.
 
+Install directly from [ClawHub](https://clawhub.ai/suprsonic/skills/suprsonic-video):
+
+```sh
+clawhub install suprsonic/suprsonic-video
+```
+
+Or from this repository:
+
 ```sh
 git clone --depth 1 https://github.com/founden-bot/suprsonic-skills.git
 openclaw skills install ./suprsonic-skills/clawhub/suprsonic-video
