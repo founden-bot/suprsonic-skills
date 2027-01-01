@@ -1,5 +1,8 @@
 # Suprsonic agent skills
 
+
+> **1-Click Editor MCP & Auto-Top-Up:** Connect Suprsonic's hosted OAuth MCP server (`https://suprsonic.ai/v1/mcp/connect`) in [Cursor](https://suprsonic.ai/mcp?client=cursor) or [VS Code](https://suprsonic.ai/mcp?client=vscode) on one pay-on-success balance (25 free credits, $0 on failed calls, optional single-checkout Auto-Top-Up on [suprsonic.ai/plans](https://suprsonic.ai/plans)).
+
 Official [Agent Skills](https://agentskills.io) for [Suprsonic](https://suprsonic.ai/integrations?utm_source=github&utm_medium=skills&utm_campaign=readme), so Claude Code, Codex and other skill-aware agents know when and how to call the Suprsonic API.
 
 ## Try a public URL without a key
